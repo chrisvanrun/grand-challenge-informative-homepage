@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader Studies — Grand Challenge</title>
+<meta name="description" content="Generate independent evidence with expert clinical readers. Collect structured expert assessments of medical images, multimodal clinical data and AI outputs on a secure, web-based platform.">
+<link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="custom/core.css" rel="stylesheet">
+<link href="custom/base.css" rel="stylesheet">
+<link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
+<!-- Theme overrides, copied from the homepage draft (only the rules this page uses). -->
+<style>
+  .footer-link {
+    color: rgba(255, 255, 255, 0.78);
+    text-decoration: none;
+  }
+  .footer-link:hover,
+  .footer-link:focus {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .gc-flex-gap-2 > * {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .gc-flex-gap-3 > * {
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+  }
+  .social-links a {
+    font-size: 1.5rem;
+  }
+  .card {
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+  .feature-label {
+    font-size: 1.26rem;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 0.85rem;
+  }
+</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+<script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<!-- Mirrors the live grand-challenge.org navbar: three primary sections,
+     an unlabelled overflow dropdown, Help, then Sign In / Register. -->
+
+     
+<nav class="navbar navbar-dark navbar-top navbar-expand-md shadow bg-primary">
+    <div class="container">
+        <a class="navbar-brand mr-md-2 text-capitalize" href="https://grand-challenge.org/">
+            Grand Challenge
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
+            <ul class="navbar-nav mr-auto">
+              <li class="nav-item">
+                    <a class="nav-link active" href="https://grand-challenge.org/reader-studies/" aria-current="page">
+                        Reader Studies
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="https://grand-challenge.org/challenges/">
+                        Challenges
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="https://grand-challenge.org/algorithms/">
+                        Algorithms
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="https://github.com/chrisvanrun/grand-challenge-informative-homepage/">
+                        Design
+                    </a>                     
+                </li>
+              
+                <li class="nav-item dropdown ">
+                    <a class="nav-link d-flex align-items-center justify-content-center" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="More options">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false" style="display:block">
+                            <circle cx="152" cy="320" r="56"></circle>
+                            <circle cx="320" cy="320" r="56"></circle>
+                            <circle cx="488" cy="320" r="56"></circle>
+                        </svg>
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                        <a class="dropdown-item" href="https://grand-challenge.org/blogs/">Blog</a>
+                        <a class="dropdown-item" href="https://grand-challenge.org/archives/">Archives</a>
+                        <div class="dropdown-divider"></div>
+                        
+                        <a class="dropdown-item" href="https://grand-challenge.org/about/">About</a>
+                        <a class="dropdown-item" href="https://grand-challenge.org/stats/">Statistics</a>
+                        
+                            <a class="dropdown-item" href="https://grand-challenge.org/policies/terms-of-service/">Terms of Service</a>
+                        
+                            <a class="dropdown-item" href="https://grand-challenge.org/policies/privacy/">Privacy Policy</a>
+                        
+                    </div>
+                </li>
+            </ul>
+            <ul class="navbar-nav">
+                
+
+
+
+<li class="nav-item dropdown my-auto">
+    <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+        Help
+    </a>
+    <div class="dropdown-menu dropdown-menu-right">
+        
+        <h6 class="dropdown-header">Grand Challenge Support</h6>
+        <a class="dropdown-item" href="https://grand-challenge.org/documentation/">
+            <i class="fa fa-book fa-fw"></i>
+            &nbsp;Grand Challenge Documentation
+        </a>
+    </div>
+</li>
+
+    <li class="pr-2 my-auto"><a class="btn btn-outline-light" href="https://grand-challenge.org/accounts/login/?next=https://grand-challenge.org/#signin">Sign In</a></li>
+    <li class="my-auto"><a class="btn btn-outline-light" href="https://grand-challenge.org/accounts/signup/?next=https://grand-challenge.org/#register">Register</a></li>
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="bg-gray-100 border-bottom py-5">
+  <div class="container py-lg-4">
+    <div class="row">
+      <div class="col-lg-9">
+        <p class="feature-label text-muted mb-2">Reader studies</p>
+        <h1 class="display-5 font-weight-bold mb-3">Generate independent evidence with expert clinical readers.</h1>
+        <p class="lead mb-4">
+          Collect structured expert assessments of medical images, multimodal clinical data and AI outputs on a secure, web-based platform.
+        </p>
+        <div class="d-flex flex-wrap align-items-center gc-flex-gap-3">
+          <a href="#contact" class="btn btn-primary btn-lg">Book a reader study demo</a>
+          <p class="small text-muted mb-0">Bring your questions and sample data.<br class="d-none d-md-inline"> We tailor the demo to your study.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ WHAT IS A READER STUDY ============ -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <p class="text-uppercase small font-weight-bold mb-2" style="letter-spacing:.06em">What is a reader study?</p>
+        <h2 class="h4 mb-3">Collect expert assessments in a structured environment</h2>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-3"><strong>Predefined workflow</strong> &mdash; clinical experts review and assess cases following the study design you set up.</li>
+          <li class="mb-3"><strong>One interface</strong> &mdash; readers view images, answer study questions and record measurements or annotations in the same place.</li>
+          <li><strong>Consistent, traceable results</strong> &mdash; whether you compare AI with clinicians, establish a reference standard or study reader variability.</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <!-- Reader interface screenshot: a case, assessment questions and viewer tools -->
+        <img class="img-fluid rounded border" width="1400" height="783" loading="lazy"
+             src="images/readerstudies.jpg"
+             alt="The reader interface showing a prostate MRI case with viewer tools, beside a panel of assessment questions">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY GRAND CHALLENGE ============ -->
+<section class="text-center mb-3">
+  <h2 class="feature-label text-muted mb-1">Why Grand Challenge</h2>
+  <div class="container border-top py-4">
+    <p class="h4 mb-4">From expert assessments to meaningful evidence</p>
+    <div class="row text-left">
+      <div class="col-md-6 col-lg-3 mb-4">
+        <i class="fa fa-balance-scale fa-2x text-primary mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Independent evaluation</h3>
+        <p class="mb-0">Compare AI performance with clinical experts on the same cases and evaluation criteria.</p>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <i class="fa fa-table fa-2x text-primary mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Results ready for analysis</h3>
+        <p class="mb-0">Every assessment is linked to its reader, case and question, and can be exported for analysis.</p>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <i class="fa fa-globe fa-2x text-primary mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Easy participation</h3>
+        <p class="mb-0">Readers from any institution or country take part in their browser. Study data is never sent to individual readers.</p>
+      </div>
+      <div class="col-md-6 col-lg-3 mb-4">
+        <i class="fa fa-sliders fa-2x text-primary mb-3" aria-hidden="true"></i>
+        <h3 class="h5">Flexible study design</h3>
+        <p class="mb-0">Configure the workflow, assessment questions and case presentation to fit your research objectives.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLICATIONS ============ -->
+<section class="text-center mb-3 pt-4">
+  <h2 class="feature-label text-muted mb-1">Applications</h2>
+  <div class="container border-top py-4">
+    <p class="h4 mb-4">One platform, different study objectives</p>
+    <div class="row text-left">
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">AI versus clinical experts</h3>
+            <p class="card-text mb-0">Compare algorithm performance with expert readers on the same clinical cases.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <!-- Confirm the required workflow for AI-assisted reading during study planning. -->
+            <h3 class="h5 card-title">AI-assisted versus unassisted reading</h3>
+            <p class="card-text mb-0">Investigate how AI support affects reader performance, reading time and decision-making.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Reference standard development</h3>
+            <p class="card-text mb-0">Combine assessments from multiple experts into a reference standard for algorithm development and evaluation.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Reader variability and agreement</h3>
+            <p class="card-text mb-0">Study how interpretation differs between readers, including readers with different levels of experience.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="h5 card-title">Annotator training</h3>
+            <p class="card-text mb-0">Train annotators against a reference standard, with immediate feedback on every case.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100 bg-gray-100">
+          <div class="card-body d-flex flex-column">
+            <h3 class="h5 card-title">Something else in mind?</h3>
+            <p class="card-text">Tell us about your research question and we will help you design the study.</p>
+            <a href="#contact" class="btn btn-outline-dark align-self-start mt-auto">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MULTIMODAL CLINICAL DATA ============ -->
+<section class="py-5 bg-gray-100 border-top border-bottom">
+  <div class="container">
+    <div class="row g-4 g-lg-5 align-items-center flex-lg-row-reverse">
+      <div class="col-lg-6 mb-4 mb-lg-0">
+        <p class="text-uppercase small font-weight-bold mb-2" style="letter-spacing:.06em">Multimodal clinical data</p>
+        <h2 class="h4 mb-3">More than medical images</h2>
+        <p>Clinical assessments often need more than the image alone.</p>
+        <ul class="list-unstyled mb-0">
+          <li class="mb-3"><strong>Context alongside the image</strong> &mdash; present medical images together with the clinical information readers need.</li>
+          <li class="mb-3"><strong>Reports, patient data and AI results</strong> &mdash; depending on your study design, this can include clinical reports, patient characteristics, pathology information and AI-generated results.</li>
+          <li><strong>One structured workflow</strong> &mdash; readers see everything relevant to the case, and answer within the same study flow.</li>
+        </ul>
+      </div>
+      <div class="col-lg-6">
+        <!-- Reader interface screenshot: a medical image alongside clinical information and assessment questions.
+             Use a combination the platform already supports. -->
+        <img class="img-fluid rounded border" loading="lazy"
+             src="images/reader-study-multimodal.jpg"
+             alt="A reader study case showing a medical image alongside clinical information and assessment questions">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKFLOW ============ -->
+<section class="text-center mb-3 pt-5">
+  <h2 class="feature-label text-muted mb-1">How it works</h2>
+  <div class="container border-top py-4">
+    <p class="h4 mb-4">From study setup to expert assessment</p>
+    <div class="row text-left">
+      <div class="col-md-4 mb-4">
+        <figure class="mb-0">
+          <!-- Screenshot: case configuration, assessment questions and workflow settings -->
+          <img class="img-fluid rounded border mb-3" loading="lazy"
+               src="images/reader-study-setup.jpg"
+               alt="Study configuration screen with cases, assessment questions and workflow settings">
+          <figcaption>
+            <span class="badge badge-secondary mb-2">1. Set up</span>
+            <p class="mb-0">Define your cases, assessment questions and study workflow.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="col-md-4 mb-4">
+        <figure class="mb-0">
+          <!-- Screenshot: a case with clinical information, viewer tools and structured questions, as an invited reader sees it -->
+          <img class="img-fluid rounded border mb-3" loading="lazy"
+               src="images/reader-study-reader.jpg"
+               alt="The reader view of a case, with viewer tools and structured assessment questions">
+          <figcaption>
+            <span class="badge badge-secondary mb-2">2. Read</span>
+            <p class="mb-0">Invited readers get access to the cases and structured assessment tools.</p>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="col-md-4 mb-4">
+        <figure class="mb-0">
+          <!-- Screenshot: collected assessments and the results export -->
+          <img class="img-fluid rounded border mb-3" loading="lazy"
+               src="images/reader-study-results.jpg"
+               alt="Overview of collected reader assessments with the export options">
+          <figcaption>
+            <span class="badge badge-secondary mb-2">3. Analyze</span>
+            <p class="mb-0">Collect and export reader assessments for further analysis.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <p class="small text-muted text-left mb-0">
+      <i class="fa fa-info-circle mr-1" aria-hidden="true"></i>
+      You invite the readers for your study. Grand Challenge provides the infrastructure; reader recruitment and compensation are managed by the study organizer.
+    </p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="text-center mb-3 pt-4">
+  <h2 class="feature-label text-muted mb-1">What clients say</h2>
+  <div class="container border-top py-4">
+    <div class="row justify-content-center text-left">
+      <div class="col-lg-8">
+        <blockquote class="h-100 mb-0 border-left p-4">
+          <p class="h5 mb-3 font-italic"><i class="fa fa-quote-left text-muted mr-2"></i>Grand&nbsp;Challenge Reader Studies provided us with a structured platform for conducting independent reader studies with clinical experts. The web-based platform made it easy to involve readers worldwide, while the Grand&nbsp;Challenge team was responsive, helpful and open to feedback throughout the project.<i class="fa fa-quote-right text-muted ml-2"></i></p>
+          <footer class="small text-uppercase text-right" style="letter-spacing: 0.09em;">ScreenPoint<br>Medical</footer>
+        </blockquote>
+      </div>
+      <!-- Second testimonial: when approved, change the column above to col-md-6
+           and add a second col-md-6 blockquote in the same format. -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET STARTED ============ -->
+<section id="contact">
+  <div class="py-5 container border-top border-bottom">
+    <div class="row align-items-center">
+      <div class="col-lg-8 mb-4 mb-lg-0">
+        <p class="text-uppercase small font-weight-bold mb-2" style="letter-spacing:.06em">How to get started</p>
+        <h2 class="h4 mb-3">Plan your reader study with us</h2>
+        <p>
+          Every study starts with a research question. Tell us about your objectives, data, readers and intended workflow,
+          and we will explore with you how Grand Challenge can support your study.
+        </p>
+        <p>
+          Comparing AI models as well? <a href="https://grand-challenge.org/challenges/">Combine a challenge with a reader study</a>
+          to evaluate algorithms alongside clinical experts.
+        </p>
+        <p class="mb-0">We aim to build lasting partnerships, supporting you from your first project as your research needs evolve.</p>
+      </div>
+      <div class="col-lg-4 text-lg-right">
+        <a href="#" class="btn btn-primary btn-lg">Book a reader study demo</a>
+        <p class="small text-muted mt-2 mb-0">Bring your questions and sample data.<br>We tailor the demo to your study.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<!-- Optional. Confirm the pricing wording before publishing. -->
+<section class="text-center mb-3 pt-5">
+  <h2 class="feature-label text-muted mb-1">Frequently asked questions</h2>
+  <div class="container border-top py-4 text-left">
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <h3 class="h5">How much does a reader study cost?</h3>
+        <p class="mb-0">Pricing depends on the number of cases and readers, the study duration and the configuration you need. <a href="#contact">Contact us</a> to discuss your study and receive a tailored quotation.</p>
+      </div>
+      <div class="col-md-6 mb-4">
+        <h3 class="h5">Who recruits and pays the readers?</h3>
+        <p class="mb-0">The study organizer invites the readers and arranges any compensation. Grand Challenge provides the platform and supports you in setting up the study.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING CONTACT STRIP ============ -->
+<!-- Slim echo of the contact band above, so the page ends on an action. -->
+<section class="py-4 border-top shadow">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gc-flex-gap-2">
+      <p class="mb-0 ">Get in touch about using the platform, or about working together on a project.</p>
+      <a href="#" class="btn btn-outline-primary">Contact us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="bg-primary shadow text-light py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-6 col-lg-3">
+        <h2 class="h6 text-uppercase text-secondary">Grand Challenge</h2>
+        <ul class="list-unstyled small mb-0">
+          <li><a class="footer-link" href="#">About us</a></li>
+          <li><a class="footer-link" href="#">Challenge policy &amp; pricing</a></li>
+          <li><a class="footer-link" href="#">Support &amp; documentation</a></li>
+          <li><a class="footer-link" href="#">Statistics</a></li>
+          <li><a class="footer-link" href="#">Status</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2 class="h6 text-uppercase text-secondary">Policies</h2>
+        <ul class="list-unstyled small mb-0">
+          <li><a class="footer-link" href="#">Terms of service</a></li>
+          <li><a class="footer-link" href="#">Privacy policy</a></li>
+          <li><a class="footer-link" href="#">Vulnerability disclosure</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2 class="h6 text-uppercase text-secondary">Developers</h2>
+        <ul class="list-unstyled small mb-0">
+          <li><a class="footer-link" href="#">API documentation</a></li>
+          <li><a class="footer-link" href="#">API schema</a></li>
+          <li><a class="footer-link" href="#">Developer documentation</a></li>
+          <li><a class="footer-link" href="#">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2 class="h6 text-uppercase text-secondary">Follow us</h2>
+        <div class="d-flex gc-flex-gap-3 social-links">
+          <a class="text-light" href="https://www.linkedin.com/company/grand-challenge" aria-label="Grand Challenge on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a>
+          <a class="text-light" href="https://github.com/comic/grand-challenge.org" aria-label="Grand Challenge on GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+        </div>
+        <p class="small text-secondary mt-3 mb-0">
+          Release notes, new challenges and event announcements.
+        </p>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <p class="small text-secondary mb-0">&copy; 2012&ndash;2026 Grand Challenge</p>
+  </div>
+</footer>
+
+
+</body>
+</html>
