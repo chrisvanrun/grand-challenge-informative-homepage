@@ -43,6 +43,9 @@
     color: #6b7280;
     margin-bottom: 0.85rem;
   }
+  .app-image {
+  object-fit: cover;
+}
 </style>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
@@ -218,9 +221,8 @@
       <div class="col-md-6 col-lg-4 mb-4">
         <div class="card h-100">
           <div class="card-body">
-            <img class="img-fluid rounded border"loading="lazy"
-             src="images/AI-clinician_gemini.jpg"
-             alt="TComparing AI with clinical experts">
+            <img src="images/AI-clinician_gemini.jpg.jpg" alt=""
+           class="rounded-circle mb-3 app-image" width="80" height="80" loading="lazy">
            
             <h3 class="h5 card-title">AI versus clinical experts</h3>
             <p class="card-text mb-0">Compare algorithm performance with expert readers on the same clinical cases.</p>
