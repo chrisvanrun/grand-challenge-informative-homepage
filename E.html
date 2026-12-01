@@ -671,15 +671,12 @@
 
 <!-- ============ HIGHLIGHTED CHALLENGES ============ -->
 <!-- {% for challenge in high_impact_challenges %} over a curated flag. -->
-<section>
-  <div class="pt-5 bg-gray-100 container">
-    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gc-flex-gap-2">
-      <h2 class="feature-label text-muted mb-1">High-Impact Challenges</h2>
-      <a href="https://grand-challenge.org/challenges/" class="small text-black-50">All challenges</a>
-    </div>
-
+<section class="text-center mb-3 pt-5">
+  <h2 class="feature-label text-muted mb-1">High-Impact Challenges</h2>
+  <div class="container border-top py-4 text-left">
     <!-- PI-CAI -->
-    <div class="container border-top py-4">
+    <div class="impact-item pt-2 pb-5">
+      <div class="row align-items-center">
       <div class="col-lg-5 mb-4 mb-lg-0">
         <div class="impact-visual">
           <img src="images/pi-cai.jpg" alt="Prostate MRI with the prostate outlined in yellow and a cancerous lesion outlined in red" loading="lazy">
@@ -724,10 +721,12 @@
           <a href="https://pubmed.ncbi.nlm.nih.gov/38876123/" class="btn btn-outline-dark">Read the paper (The Lancet Oncology, 2024)</a>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- LUNA25 -->
-    <div class="container border-top py-4">
+    <div class="impact-item py-5 border-top">
+      <div class="row align-items-center">
       <div class="col-lg-5 mb-4 mb-lg-0">
         <div class="impact-visual">
           <img src="images/luna25.jpg" alt="LUNA25 artwork: lungs drawn as circuit lines in front of the moon" loading="lazy">
@@ -772,10 +771,12 @@
           <a href="https://pubs.rsna.org/doi/10.1148/ryai.260179" class="btn btn-outline-dark">Read the paper (Radiology: Artificial Intelligence, 2026)</a>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- TIGER (no reader study, so a single stats card) -->
-    <div class="container border-top py-4">
+    <div class="impact-item pt-5 pb-4 border-top">
+      <div class="row align-items-center">
       <div class="col-lg-5 mb-4 mb-lg-0">
         <div class="impact-visual impact-visual--contain">
           <img src="images/tiger.jpg" alt="TIGER artwork: a breast cancer histopathology slide linked to a network graph" loading="lazy">
@@ -808,18 +809,19 @@
           <a href="https://doi.org/10.1038/s41467-026-72956-x" class="btn btn-outline-dark">Read the paper (Nature Communications, 2026)</a>
         </div>
       </div>
+      </div>
+    </div>
+    <div class="text-center pt-2">
+      <a href="https://grand-challenge.org/challenges/" class="btn btn-outline-dark">All challenges</a>
     </div>
   </div>
 </section>
 
 <!-- ============ NEWS &amp; EVENTS ============ -->
 <!-- Forward-looking. Past release notes stay on the blog. -->
-<section>
-  <div class="container pt-5 border-top">
-    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gc-flex-gap-2">
-      <h2 class="h3 mb-0">News and Events</h2>
-      <a href="https://grand-challenge.org/blogs/" class="small text-black-50">All blog posts</a>
-    </div>
+<section class="text-center mb-3 pt-5">
+  <h2 class="feature-label text-muted mb-1">News and Events</h2>
+  <div class="container border-top py-4 text-left">
     <div class="row g-4">
 
       <div class="col-md-4 mb-4">
@@ -864,7 +866,9 @@
         </div>
       </div>
 
-
+    </div>
+    <div class="text-center pt-2">
+      <a href="https://grand-challenge.org/blogs/" class="btn btn-outline-dark">All blog posts</a>
     </div>
   </div>
 </section>
