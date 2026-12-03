@@ -3,195 +3,200 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Choose a layout</title>
+  <title>Design options — Grand Challenge</title>
   <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="font-awesome-4.7.0/css/font-awesome.min.css">
   <style>
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #ffffff 0%, #f4f7fb 55%, #e7eef8 100%);
+      background: #f4f6f8;
+      color: #2c3e50;
+    }
+    .page-header {
+      background: #2c3e50;
+      color: #fff;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .group-label {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #6b7280;
     }
 
-    .choice-shell {
-      min-height: 100vh;
+    /* Option tiles */
+    .option {
       display: flex;
       align-items: center;
-      padding: 24px 0;
-    }
-
-    .choice-card {
-      border: 1px solid rgba(16, 35, 60, 0.12);
-      border-radius: 1.25rem;
-      box-shadow: 0 18px 50px rgba(16, 35, 60, 0.12);
+      height: 100%;
+      padding: 1.25rem 1.5rem;
+      background: #fff;
+      border: 1px solid rgba(44, 62, 80, 0.15);
+      border-radius: 0.75rem;
+      color: #2c3e50;
+      text-decoration: none;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      overflow: hidden;
     }
-
-    .choice-card:hover,
-    .choice-card:focus-within {
-      transform: translateY(-3px);
-      box-shadow: 0 24px 60px rgba(16, 35, 60, 0.16);
-      border-color: rgba(16, 35, 60, 0.2);
-    }
-
-    .choice-eyebrow {
-      letter-spacing: 0.12em;
-    }
-
-    .choice-link {
-      color: inherit;
+    .option:hover,
+    .option:focus {
+      color: #2c3e50;
       text-decoration: none;
+      transform: translateY(-2px);
+      border-color: #2c3e50;
+      box-shadow: 0 12px 30px rgba(44, 62, 80, 0.15);
+    }
+    .option:focus-visible {
+      outline: 3px solid #3498db;
+      outline-offset: 2px;
+    }
+    .option-letter {
+      flex-shrink: 0;
+      width: 3.5rem;
+      height: 3.5rem;
+      margin-right: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      background: #eef1f4;
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+    .option-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .option-arrow {
+      margin-left: auto;
+      padding-left: 0.75rem;
+      color: #95a5a6;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .option:hover .option-arrow,
+    .option:focus .option-arrow {
+      color: #2c3e50;
+      transform: translateX(3px);
     }
 
-    .choice-link:hover,
-    .choice-link:focus {
-      color: inherit;
-      text-decoration: none;
+    /* Latest option stands out */
+    .option--latest {
+      background: #2c3e50;
+      border-color: #2c3e50;
+      color: #fff;
     }
-
-    .choice-card-a {
-      background-color: #0b6270;
-      border-color: #0b6270;
+    .option--latest:hover,
+    .option--latest:focus {
+      color: #fff;
     }
-
-    .choice-card-a:hover,
-    .choice-card-a:focus-within {
-      background-color: #095260;
-      border-color: #095260;
+    .option--latest .option-letter {
+      background: rgba(255, 255, 255, 0.15);
     }
-
-    .choice-card-b {
-      background-color: #1f4b99;
-      border-color: #1f4b99;
+    .option--latest .option-arrow,
+    .option--latest:hover .option-arrow,
+    .option--latest:focus .option-arrow {
+      color: #fff;
     }
-
-    .choice-card-b:hover,
-    .choice-card-b:focus-within {
-      background-color: #173a78;
-      border-color: #173a78;
-    }
-
-    .choice-card-c {
-      background-color: #6f2c91;
-      border-color: #6f2c91;
-    }
-
-    .choice-card-c:hover,
-    .choice-card-c:focus-within {
-      background-color: #56236c;
-      border-color: #56236c;
-    }
-    
-    .choice-card-d {
-      background-color: #1e9fbc;
-      border-color: #1e9fbc;
-    }
-
-    .choice-card-d:hover,
-    .choice-card-d:focus-within {
-      background-color: #438CA7;
-      border-color: #438CA7;
-    }
-    
-    .choice-card-e {
-      background-color: #A680DD;
-      border-color: #A680DD;
-    }
-
-    .choice-card-e:hover,
-    .choice-card-e:focus-within {
-      background-color: #8365B2;
-      border-color: #8365B2;
-    }
-
-    .choice-card h2 {
-      font-size: 3rem;
-      line-height: 1;
-    }
-
-    .choice-card .small-label {
-      letter-spacing: 0.1em;
+    .latest-badge {
+      display: inline-block;
+      margin-top: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.25rem;
+      background: #0e7c66;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
   </style>
 </head>
 <body>
-  <main class="choice-shell">
+
+  <header class="page-header py-5 mb-5">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 col-lg-8 col-xl-7">
-          <div class="card choice-card text-center">
-            <div class="card-body p-4 p-md-5">
-              <p class="text-uppercase text-muted small font-weight-bold choice-eyebrow mb-2">Grand Challenge</p>
-              <h1 class="display-4 font-weight-bold mb-3">Choose a page</h1>
-              <p class="lead text-muted mb-4">
-                Select witch version of the homepage to view.
-              </p>
-              <div class="row">
-                <div class="col-12 mb-4">
-                  <div class="card choice-card choice-card-a text-white h-100">
-                    <div class="card-body d-flex flex-column justify-content-between text-left p-4 p-lg-5 position-relative">
-                      <div>
-                        <h2>HomePage A</h2>
-                      </div>
-                      <a class="choice-link stretched-link" href="A.html" aria-label="Open homepage A"></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12 mb-4">
-                  <div class="card choice-card choice-card-b text-white h-100">
-                    <div class="card-body d-flex flex-column justify-content-between text-left p-4 p-lg-5 position-relative">
-                      <div>
-                        <h2>HomePage B</h2>
-                      </div>
-                      <a class="choice-link stretched-link" href="B.html" aria-label="Open homepage B"></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12 mb-4">
-                  <div class="card choice-card choice-card-c text-white h-100">
-                    <div class="card-body d-flex flex-column justify-content-between text-left p-4 p-lg-5 position-relative">
-                      <div>
-                        <h2>HomePage C</h2>
-                      </div>
-                      <a class="choice-link stretched-link" href="C.html" aria-label="Open homepage C"></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12 mb-4">
-                  <div class="card choice-card choice-card-d text-white h-100">
-                    <div class="card-body d-flex flex-column justify-content-between text-left p-4 p-lg-5 position-relative">
-                      <div>
-                        <h2>HomePage D</h2>
-                      </div>
-                      <a class="choice-link stretched-link" href="D.html" aria-label="Open homepage D"></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12 mb-4">
-                  <div class="card choice-card choice-card-e text-white h-100">
-                    <div class="card-body d-flex flex-column justify-content-between text-left p-4 p-lg-5 position-relative">
-                      <div>
-                        <h2>HomePage E</h2>
-                      </div>
-                      <a class="choice-link stretched-link" href="E.html" aria-label="Open homepage E"></a>
-                    </div>
-                  </div>
-                </div>
-                <div class="col-12">
-                  <div class="card choice-card choice-card-a text-white h-100">
-                    <div class="card-body d-flex flex-column justify-content-between text-left p-4 p-lg-5 position-relative">
-                      <div>
-                        <h2>Readerstudy A</h2>
-                      </div>
-                      <a class="choice-link stretched-link" href="RS-A.html" aria-label="Open reader study page A"></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <p class="eyebrow text-white-50 mb-2">Grand Challenge</p>
+      <h1 class="display-4 font-weight-bold mb-2">Design options</h1>
+      <p class="lead mb-0">Choose a draft to view.</p>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- ============ HOMEPAGE ============ -->
+    <section class="mb-5" aria-labelledby="homepage-heading">
+      <h2 id="homepage-heading" class="group-label border-bottom pb-2 mb-4">Homepage</h2>
+      <div class="row">
+        <!-- Newest first. When adding a version, move "option--latest" and the badge to it. -->
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option option--latest" href="F.html">
+            <span class="option-letter" aria-hidden="true">F</span>
+            <span>
+              <span class="option-name d-block">Homepage F</span>
+              <span class="latest-badge">Latest</span>
+            </span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option" href="E.html">
+            <span class="option-letter" aria-hidden="true">E</span>
+            <span class="option-name">Homepage E</span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option" href="D.html">
+            <span class="option-letter" aria-hidden="true">D</span>
+            <span class="option-name">Homepage D</span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option" href="C.html">
+            <span class="option-letter" aria-hidden="true">C</span>
+            <span class="option-name">Homepage C</span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option" href="B.html">
+            <span class="option-letter" aria-hidden="true">B</span>
+            <span class="option-name">Homepage B</span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option" href="A.html">
+            <span class="option-letter" aria-hidden="true">A</span>
+            <span class="option-name">Homepage A</span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
-    </div>
+    </section>
+
+    <!-- ============ READER STUDIES PAGE ============ -->
+    <section aria-labelledby="rs-heading">
+      <h2 id="rs-heading" class="group-label border-bottom pb-2 mb-4">Reader studies page</h2>
+      <div class="row">
+        <div class="col-sm-6 col-lg-4 mb-4">
+          <a class="option" href="RS-A.html">
+            <span class="option-letter" aria-hidden="true">A</span>
+            <span class="option-name">Reader studies A</span>
+            <i class="fa fa-arrow-right option-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
   </main>
+
 </body>
 </html>
