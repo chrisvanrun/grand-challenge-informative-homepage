@@ -435,6 +435,9 @@
     filter: brightness(0.9);
   }
 
+   html[data-theme="dark"] img[data-src-dark] {
+    mix-blend-mode: lighten;
+   }
   /* Carousel dots */
   html[data-theme="dark"] #carouselExampleIndicators .carousel-indicators li {
     background-color: var(--gc-muted);
